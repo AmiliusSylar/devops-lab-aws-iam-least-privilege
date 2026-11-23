@@ -22,7 +22,7 @@
 
 ## 🎬 The situation
 
-<p align="center"><img src="assets/gifs/situation.gif" width="300" alt="A policy with Action star and Resource star lets a leaked key delete, start and read everything; the narrowed policy allows only reading the receipts bucket"></p>
+<p align="center"><img src="assets/gifs/situation.gif?v=563c1d96" width="300" alt="A policy with Action star and Resource star lets a leaked key delete, start and read everything; the narrowed policy allows only reading the receipts bucket"></p>
 
 ```text
 CASE FILE 0417 - "One login, four people"
@@ -54,14 +54,15 @@ You will fix identity properly, and then **attack your own work** as Sam, becaus
 
 ## Part 1 - Recon: how bad is the scene?
 
-<p align="center"><img src="assets/gifs/recon.gif" width="640" alt="Terminal: nothing exists yet, so Sam, the Clippy-Developers group and the clippy buckets are all missing"></p>
+<p align="center"><img src="assets/gifs/recon.gif?v=0ece01cd" width="640" alt="Terminal: nothing exists yet, so Sam, the Clippy-Developers group and the clippy buckets are all missing"></p>
 
 Before changing anything, look at the account like an auditor would.
 
 1. Open the **IAM** service. On the **Dashboard**, find the **Security recommendations** card.
-2. Open **Users** and **User groups**. How many exist? Who is the only identity in this account right now?
+2. Open **Users** and **User groups**. How many exist? The whole course shares this one account, so you will see your classmates' users too. Find yours (the user you signed in with). Which identities here belong to people, and which to machines?
 3. Note the **Account ID** (top right, under your name). Write it down, you will need it.
-4. Find **Account alias** on the dashboard (right-hand side). Create an alias such as `clippy-<your-initials>`. Look at the **sign-in URL** for IAM users that appears. It uses the alias instead of the 12-digit ID.
+4. Find the **sign-in URL for IAM users** on the dashboard (right-hand side). It uses the account alias, or the 12-digit ID if there is none. **Do not create or change the alias**: an account has only one, and it belongs to everybody. Copy the URL, you need it in Part 3.
+5. **Your handle.** Everyone shares this account, so every name you create in this lab carries a short **handle** (your IAM user name, lowercase, up to 14 characters). In a terminal (or AWS CloudShell, after cloning your fork) run `bash .lab/handle.sh` and write the result down. Wherever this page says `<handle>`, use it, and never touch something that carries someone else's.
 
 > [!NOTE]
 > **Think**
@@ -78,14 +79,14 @@ IAM only matters if there is something worth protecting. Create two S3 buckets (
 
 | Bucket | Purpose |
 |--------|---------|
-| `clippy-uploads-<initials>-<4 digits>` | The bucket developers are allowed to use |
-| `clippy-finance-<initials>-<4 digits>` | Private finance exports, developers must NOT touch these |
+| `clippy-uploads-<handle>-<4 digits>` | The bucket developers are allowed to use |
+| `clippy-finance-<handle>-<4 digits>` | Private finance exports, developers must NOT touch these |
 
-Upload any small file to each.
+Tag each bucket `student = <handle>`. Upload any small file to each.
 
 ### 2.2 The developer group
 
-Create the user group `Clippy-Developers` (IAM -> User groups). Do not attach anything yet.
+Create the user group `Clippy-Developers-<handle>` (IAM -> User groups). Do not attach anything yet.
 
 ### 2.3 The policy: what does a Clippy developer need?
 
@@ -98,7 +99,7 @@ Developers need exactly this, and nothing else:
 | Read app secrets | Get and describe secrets whose name starts with `clippy/` |
 | Write logs and metrics | Basic CloudWatch Logs and `PutMetricData` |
 
-Create the policy **`ClippyDeveloperPolicy`** (IAM -> Policies -> Create policy):
+Create the policy **`ClippyDeveloperPolicy-<handle>`** (tag it `student = <handle>`) (IAM -> Policies -> Create policy):
 
 1. Start in the **Visual** editor. For each row of the table add a statement: pick the service, pick actions from the lists (use the access-level groups, such as *List* and *Read*, to find them), and set resources. Notice how the visual editor lets you choose **specific ARNs** instead of `*`.
 2. Switch to the **JSON** tab and read what the visual editor generated. Each statement has an `Effect`, `Action` and `Resource`.
@@ -132,29 +133,29 @@ Create the policy **`ClippyDeveloperPolicy`** (IAM -> Policies -> Create policy)
 > }
 > ```
 
-Save the policy, then attach it to the group (**User groups -> Clippy-Developers -> Permissions -> Add permissions**).
+Save the policy, then attach it to the group (**User groups -> Clippy-Developers-<handle> -> Permissions -> Add permissions**).
 
 ### 2.4 Meet Sam
 
-Create the user `sam-intern` (IAM -> Users -> Create user):
+Create the user `sam-intern-<handle>` (IAM -> Users -> Create user):
 
 - Tick **Provide user access to the AWS Management Console** -> **I want to create an IAM user**
 - Choose a custom password and untick *Users must create a new password at next sign-in* (to save you time in this lab)
-- On the permissions step choose **Add user to group** -> `Clippy-Developers`
-- Add the tags `Project=clippy` and `Owner=<you>`
+- On the permissions step choose **Add user to group** -> `Clippy-Developers-<handle>`
+- Add the tags `Project=clippy`, `Owner=<you>` and `student=<handle>`
 
 > [!TIP]
-> **Checkpoint:** open **Users -> sam-intern -> Permissions**. You should see the policy coming from the **group**, not attached directly. Why is that the recommended pattern?
+> **Checkpoint:** open **Users -> sam-intern-<handle> -> Permissions**. You should see the policy coming from the **group**, not attached directly. Why is that the recommended pattern?
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
 ## Part 3 - Prove it: become Sam
 
-<p align="center"><img src="assets/gifs/verify.gif" width="640" alt="Terminal: Sam&#x27;s seven experiments run from the CLI: servers and the uploads bucket are allowed; launching a server, listing all buckets, the finance bucket and IAM are denied with the exact missing action"></p>
+<p align="center"><img src="assets/gifs/verify.gif?v=7b5dcb08" width="640" alt="Terminal: Sam&#x27;s seven experiments run from the CLI: servers and the uploads bucket are allowed; launching a server, listing all buckets, the finance bucket and IAM are denied with the exact missing action"></p>
 
 A policy that looks right on paper can still be wrong. Test it for real.
 
-1. Open a **private/incognito window**. Go to the **sign-in URL from your account alias** (Part 1). Choose **IAM user** and sign in as `sam-intern`.
+1. Open a **private/incognito window**. Go to the **sign-in URL** you copied in Part 1. Choose **IAM user** and sign in as `sam-intern-<handle>`.
 2. Run the experiments below. For each one, **predict first** (allowed or denied?), then try. Record the result in a table: *action - prediction - result*.
 
 | # | Try this as Sam |
@@ -162,7 +163,7 @@ A policy that looks right on paper can still be wrong. Test it for real.
 | 1 | Open **EC2 -> Instances** |
 | 2 | Click **Launch instances** and try to launch any instance |
 | 3 | Open S3 in the console. What does the bucket list page say? |
-| 4 | Open your **uploads** bucket directly by pasting this URL (use your bucket name and Region): `https://s3.console.aws.amazon.com/s3/buckets/clippy-uploads-XXXX` |
+| 4 | Open your **uploads** bucket directly by pasting this URL (use your bucket name and Region): `https://s3.console.aws.amazon.com/s3/buckets/clippy-uploads-<handle>-XXXX` |
 | 5 | Upload a new file to the uploads bucket, then download it |
 | 6 | Try to open the **finance** bucket the same way |
 | 7 | Open **IAM -> Users** |
@@ -184,10 +185,10 @@ Stay signed in as Sam in this window for Part 5.
 
 Back in your **admin** window. At 14:05 your phone buzzes: *"GitHub Secret Scanning: an AWS access key was found in a public repository."* Sam pushed `.env` to GitHub.
 
-1. Go to **Users -> sam-intern -> Security credentials -> Access keys -> Create access key**. Pick **Command Line Interface (CLI)**. Read the **alternatives** AWS recommends instead of long-lived keys, and write down two of them. Create the key (you do not need to save the secret).
+1. Go to **Users -> sam-intern-<handle> -> Security credentials -> Access keys -> Create access key**. Pick **Command Line Interface (CLI)**. Read the **alternatives** AWS recommends instead of long-lived keys, and write down two of them. Create the key (you do not need to save the secret).
 2. Look at the **Last used** column for the key. What does it say, and what would it show if the key had been abused?
 3. Respond like an incident handler: **Deactivate** the key first (do not delete yet). Why deactivate before delete? What can you still do with a deactivated key that you cannot do with a deleted one?
-4. Open **Users -> sam-intern -> Last accessed** (the Access Advisor tab). Which services has Sam actually used? What would you do with this list when tightening a policy?
+4. Open **Users -> sam-intern-<handle> -> Last accessed** (the Access Advisor tab). Which services has Sam actually used? What would you do with this list when tightening a policy?
 5. Delete the key.
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
@@ -196,7 +197,7 @@ Back in your **admin** window. At 14:05 your phone buzzes: *"GitHub Secret Scann
 
 The investors will ask: *"Can you prove who did what?"* The answer lives in **CloudTrail**.
 
-1. Open **CloudTrail -> Event history**. Set the lookup attribute to **User name** and the value to `sam-intern`.
+1. Open **CloudTrail -> Event history**. Set the lookup attribute to **User name** and the value to `sam-intern-<handle>`.
 2. Find these events and open each one to read the JSON record:
    - `ConsoleLogin`
    - the denied `RunInstances`: look for the `errorCode` and `errorMessage` fields
@@ -214,18 +215,18 @@ The investors will ask: *"Can you prove who did what?"* The answer lives in **Cl
 
 - **Boss level: require MFA.** Add a statement to the group policy that **denies everything** when `aws:MultiFactorAuthPresent` is `false`. Test with Sam. What breaks when you enable MFA on a user who has not set a device up yet? How would you let people set up MFA while this deny is in force?
 - **CLI version.** In *CloudShell* (the `>_` icon in the console top bar) the whole group, policy and user setup is a handful of commands: `aws iam create-group`, `create-policy`, `attach-group-policy`, `create-user`, `add-user-to-group`. Look up the exact arguments with `aws iam create-user help`. In the next lab you will install the CLI yourself.
-- **Policy Simulator.** Open the IAM Policy Simulator (search for it, or open `policysim.aws.amazon.com`), select `sam-intern`, and test `ec2:RunInstances`, then `s3:GetObject` on both buckets. Do the results match what you saw as Sam?
+- **Policy Simulator.** Open the IAM Policy Simulator (search for it, or open `policysim.aws.amazon.com`), select `sam-intern-<handle>`, and test `ec2:RunInstances`, then `s3:GetObject` on both buckets. Do the results match what you saw as Sam?
 
 <!-- teardown:start (generated by labs.py, do not edit) -->
 ## Tear down (mandatory)
 
-<p align="center"><img src="assets/gifs/teardown.gif" width="640" alt="Terminal: after the console clean-up, teardown-check.sh prints TEARDOWN VERIFIED 5 of 5"></p>
+<p align="center"><img src="assets/gifs/teardown.gif?v=2fe64121" width="640" alt="Terminal: after the console clean-up, teardown-check.sh prints TEARDOWN VERIFIED 5 of 5"></p>
 
 Resources left behind cost money, keep doors open and pollute the next lab. Removing what you created is part of the job, so it is part of the submission: **you must prove it is gone**.
 
 Do this **last**, after you have pasted your `verify` output into `SUBMISSION.md` (once you tear down, the lab can no longer be verified).
 
-1. In the console, delete in this order: **the user** `sam-intern` (access keys first), **the group** `Clippy-Developers`, **the policy** `ClippyDeveloperPolicy`, then **empty and delete** both S3 buckets. Keep the account alias.
+1. In the console, delete in this order: **the user** `sam-intern-<handle>` (access keys first), **the group** `Clippy-Developers-<handle>`, **the policy** `ClippyDeveloperPolicy-<handle>`, then **empty and delete** both of your S3 buckets. Do not touch the account alias or anything with another handle.
 2. Run the check with your **admin** credentials (not Sam's), in a terminal with the AWS CLI or in AWS CloudShell.
 
 Then run the proof:
