@@ -18,25 +18,13 @@ Answer in your own words. Where a question asks for output, paste it in a code b
 
 <!-- replace this line with your answer -->
 
-### Q3. In CloudTrail Event history, find the denied `RunInstances` event. Paste its `eventName`, `errorCode`, `errorMessage` and `userIdentity.userName`.
+### Q3. You found Sam's leaked key at 14:05. List, in order, the first four things you would do and explain why you deactivate before you delete.
 
 **Your answer:**
 
 <!-- replace this line with your answer -->
 
-### Q4. What does `arn:aws:s3:::clippy-uploads-XXXX/*` mean, and what changes if you replace it with `*`? Name one realistic bad outcome of using `"Resource": "*"` for S3 actions.
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q5. You found Sam's leaked key at 14:05. List, in order, the first four things you would do and explain why you deactivate before you delete.
-
-**Your answer:**
-
-<!-- replace this line with your answer -->
-
-### Q6. **Tear down.** Paste the output of `./teardown-check.sh`. It must end with **TEARDOWN VERIFIED**.
+### Q4. **Tear down.** Paste the output of `./teardown-check.sh`. It must end with **TEARDOWN VERIFIED**.
 
 **Your answer:**
 
