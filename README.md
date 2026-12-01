@@ -20,23 +20,17 @@
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
+**In short:** everybody in a small startup logs in to AWS with one shared password. You give the new intern, Sam, a personal login with exactly the rights Sam needs, then you log in as Sam and try to do more, to prove the rules hold.
+
+| You start with | You finish with |
+|----------------|-----------------|
+| an AWS account where people share one login | a developers group with a least-privilege policy, Sam's own user tested from Sam's side, a leaked key handled, and Sam's actions found in the audit log |
+
 ## 🎬 The situation
 
 <p align="center"><img src="assets/gifs/situation.gif?v=563c1d96" width="300" alt="A policy with Action star and Resource star lets a leaked key delete, start and read everything; the narrowed policy allows only reading the receipts bucket"></p>
 
-```text
-CASE FILE 0417 - "One login, four people"
-Client      : Clippy, a four-person URL-shortener startup
-Complaint   : the investors' security consultant, three days before the due-diligence call
-Evidence A  : everybody logs in to the same AWS account with the same password
-Evidence B  : the password is written on a sticky note on the CTO's monitor
-Deadline    : Friday. "Fix identity before then, or we pause the deal."
-Investigator: you
-```
-
-It is Monday morning and the case is yours. It gets worse at 09:10: Sam, the new intern, starts today and needs to work on the app. The CTO's instruction is short: *"Give Sam access to what Sam needs. Not a click more."*
-
-You will fix identity properly, and then **attack your own work** as Sam, because a policy that looks right on paper is only a theory. Along the way you will meet two more exhibits: a leaked access key, and the audit trail that shows who did what.
+An investors' security consultant found it three days before the deal: everyone shares one AWS password, written on a sticky note (Exhibit A). Fix identity by Friday, or the deal pauses. And Sam, the new intern, starts today. The CTO: *"Give Sam access to what Sam needs. Not a click more."* Later you meet Exhibit B, a leaked access key.
 
 > [!IMPORTANT]
 > **Your mission**
