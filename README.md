@@ -46,6 +46,22 @@ An investors' security consultant found it three days before the deal: everyone 
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
+## Words you will meet
+
+| Word | In plain words |
+|------|----------------|
+| **IAM** | the part of AWS that decides **who** you are and **what** you may do |
+| **user / group** | a user is one person (or program); a group is a set of users that share the same rights |
+| **policy** | a JSON document that lists what is allowed (or denied): an `Effect`, some `Action`s (what) and some `Resource`s (on which things) |
+| **least privilege** | give exactly the rights a job needs, and nothing more |
+| **ARN** | the unique name of an AWS thing, for example `arn:aws:s3:::my-bucket` for a bucket and `arn:aws:s3:::my-bucket/*` for the files inside it |
+| **root user** | the all-powerful login of the account itself: never used for daily work |
+| **MFA** | a second proof of identity (a code on your phone) on top of the password |
+| **access key** | a long-lived "password for programs" (an ID and a secret). Convenient, and dangerous if leaked |
+| **CloudTrail** | AWS's audit log: who did what, when, from where |
+
+<p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
+
 ## Part 1 - Recon: how bad is the scene?
 
 <p align="center"><img src="assets/gifs/recon.gif?v=0ece01cd" width="640" alt="Terminal: nothing exists yet, so Sam, the Clippy-Developers group and the clippy buckets are all missing"></p>
@@ -161,6 +177,13 @@ A policy that looks right on paper can still be wrong. Test it for real.
 | 5 | Upload a new file to the uploads bucket, then download it |
 | 6 | Try to open the **finance** bucket the same way |
 | 7 | Open **IAM -> Users** |
+
+<details>
+<summary>Show what you should find</summary>
+
+Roughly: **1** works (you can list servers, read-only); **2** is denied; **3** says you cannot list buckets; **4** opens the uploads bucket; **5** works; **6** is denied; **7** is denied. In 4 some side panels of the S3 page may also show small "permission" notices: that is expected, because the console asks for more than the policy gives, and it is a good sign that least privilege is working. If an experiment differs from this, compare your policy with the reference one before you assume the console is wrong.
+
+</details>
 
 > [!WARNING]
 > **Break it**
