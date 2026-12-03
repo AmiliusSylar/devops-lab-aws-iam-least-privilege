@@ -221,7 +221,7 @@ The investors will ask: *"Can you prove who did what?"* The answer lives in **Cl
    - Your own `CreateUser` and `CreateAccessKey` events: find the field that says **who** did it and **from which IP**
 3. Copy the `eventName`, `errorCode`, `errorMessage` and `userIdentity.userName` of the denied `RunInstances` event for your submission.
 
-> Events can take **5-15 minutes** to appear. If the list is empty, carry on with the next section and come back.
+> Events can take **5-15 minutes** to appear. If the list is empty, carry on with the next section and come back. Event history shows one Region at a time (top right): if the `ConsoleLogin` is missing, switch the Region to **US East (N. Virginia)** and look again, because console sign-ins are often recorded there.
 
 > [!NOTE]
 > **Think** CloudTrail Event history only keeps 90 days and only management events. What would you configure to keep logs for a year, and where should they be stored so even an administrator cannot quietly delete them?
