@@ -115,7 +115,7 @@ Create the policy **`ClippyDeveloperPolicy-<handle>`** (tag it `student = <handl
 > }
 > ```
 
-Save the policy, then attach it to the group (**User groups -> Clippy-Developers-<handle> -> Permissions -> Add permissions**).
+Save the policy, then attach it to the group (**User groups ->** `Clippy-Developers-<handle>` **-> Permissions -> Add permissions**).
 
 ### 2.4 Meet Sam
 
@@ -126,7 +126,7 @@ Create the user `sam-intern-<handle>` (IAM -> Users -> Create user):
 - On the permissions step choose **Add user to group** -> `Clippy-Developers-<handle>`
 - Add the tags `Project=clippy`, `Owner=<you>` and `student=<handle>`
 
-> **Checkpoint:** open **Users -> sam-intern-<handle> -> Permissions**. You should see the policy coming from the **group**, not attached directly. Why is that the recommended pattern?
+> **Checkpoint:** open **Users ->** `sam-intern-<handle>` **-> Permissions**. You should see the policy coming from the **group**, not attached directly. Why is that the recommended pattern?
 
 ---
 
@@ -169,10 +169,10 @@ Stay signed in as Sam in this window for Part 5.
 
 Back in your **admin** window. At 14:05 your phone buzzes: *"GitHub Secret Scanning: an AWS access key was found in a public repository."* Sam pushed `.env` to GitHub.
 
-1. Go to **Users -> sam-intern-<handle> -> Security credentials -> Access keys -> Create access key**. Pick **Command Line Interface (CLI)**. Read the **alternatives** AWS recommends instead of long-lived keys, and write down two of them. Create the key (you do not need to save the secret).
+1. Go to **Users ->** `sam-intern-<handle>` **-> Security credentials -> Access keys -> Create access key**. Pick **Command Line Interface (CLI)**. Read the **alternatives** AWS recommends instead of long-lived keys, and write down two of them. Create the key (you do not need to save the secret).
 2. Look at the **Last used** column for the key. What does it say, and what would it show if the key had been abused?
 3. Respond like an incident handler: **Deactivate** the key first (do not delete yet). Why deactivate before delete? What can you still do with a deactivated key that you cannot do with a deleted one?
-4. Open **Users -> sam-intern-<handle> -> Last accessed** (the Access Advisor tab). Which services has Sam actually used? What would you do with this list when tightening a policy?
+4. Open **Users ->** `sam-intern-<handle>` **-> Last accessed** (the Access Advisor tab). Which services has Sam actually used? What would you do with this list when tightening a policy?
 5. Delete the key.
 
 ---
