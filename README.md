@@ -53,6 +53,7 @@ An investors' security consultant found it three days before the deal: everyone 
 | **IAM** | the part of AWS that decides **who** you are and **what** you may do |
 | **user / group** | a user is one person (or program); a group is a set of users that share the same rights |
 | **policy** | a JSON document that lists what is allowed (or denied): an `Effect`, some `Action`s (what) and some `Resource`s (on which things) |
+| **managed / inline policy** | a **managed** policy is a standalone, named policy you create once and attach to many users, groups or roles. An **inline** policy is written inside one user, group or role and disappears with it |
 | **least privilege** | give exactly the rights a job needs, and nothing more |
 | **ARN** | the unique name of an AWS thing, for example `arn:aws:s3:::my-bucket` for a bucket and `arn:aws:s3:::my-bucket/*` for the files inside it |
 | **root user** | the all-powerful login of the account itself: never used for daily work |
@@ -68,10 +69,10 @@ An investors' security consultant found it three days before the deal: everyone 
 
 Before changing anything, look at the account like an auditor would.
 
-1. Open the **IAM** service. On the **Dashboard**, find the **Security recommendations** card.
+1. Open the **IAM** service. In the **left-hand menu** click **Dashboard** (the first entry, above Access management). On that page, find the **Security recommendations** card.
 2. Open **Users** and **User groups**. How many exist? The whole course shares this one account, so you will see your classmates' users too. Find yours (the user you signed in with). Which identities here belong to people, and which to machines?
 3. Note the **Account ID** (top right, under your name). Write it down, you will need it.
-4. Find the **sign-in URL for IAM users** on the dashboard (right-hand side). It uses the account alias, or the 12-digit ID if there is none. **Do not create or change the alias**: an account has only one, and it belongs to everybody. Copy the URL, you need it in Part 3.
+4. Find the **sign-in URL for IAM users** in the **AWS Account** card of that same Dashboard page. It uses the account alias, or the 12-digit ID if there is none. **Do not create or change the alias**: an account has only one, and it belongs to everybody. Copy the URL, you need it in Part 3.
 5. **Your handle.** Everyone shares this account, so every name you create in this lab carries a short **handle** (your IAM user name, lowercase, up to 14 characters). In a terminal (or AWS CloudShell, after cloning your fork) run `bash .lab/handle.sh` and write the result down. Wherever this page says `<handle>`, use it, and never touch something that carries someone else's.
 
 > [!NOTE]
@@ -156,6 +157,10 @@ Create the user `sam-intern-<handle>` (IAM -> Users -> Create user):
 
 > [!TIP]
 > **Checkpoint:** open **Users ->** `sam-intern-<handle>` **-> Permissions**. You should see the policy coming from the **group**, not attached directly. Why is that the recommended pattern?
+
+> [!NOTE]
+> **Think**
+> The console gives you two other ways to give Sam the same rights: **Add permissions -> Attach policies directly** (the managed policy goes straight onto Sam) and **Add permissions -> Create inline policy** (a policy written inside Sam, usable by nobody else). Both work, so do **not** do them here. What happens when you hire ten more interns, or when Sam moves to another team? Which of the three ways would you rather audit, and why?
 
 <p align="center"><img src="assets/divider.svg" alt="" width="100%"></p>
 
